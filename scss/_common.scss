@@ -1,0 +1,23 @@
+.button-green{
+    min-height: toRem(35);
+    min-width: toRem(100);
+    background-color: $mainGreenColor;
+    font-weight: 400;
+font-size: toRem(16);
+text-align: center;
+color: #fff;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+transition: all 0.3s;
+}
+@media (any-hover: hover) {
+    .button-green:hover{
+background-color: $greyTextColor;
+color: $mainGreenColor;
+    }
+}
+.button-green:active{
+    transform: translateY(2px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
