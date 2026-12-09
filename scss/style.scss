@@ -1,0 +1,64 @@
+$maxWidth : 1440;
+$minWidth : 320;
+// 1. Функція для конвертації пікселів у REM (для доступності)
+@function rem($px) {
+  @return ($px / 16) * 1rem;
+}
+
+// 2. Оновлений міксин
+@mixin adaptiv-prop($property, $pcSize, $mobSize) {
+  // Розрахунок "гнучкого" значення (крива росту між точками)
+  // Використовуємо твої змінні $maxWidth та $minWidth
+  $slope: ($pcSize - $mobSize) / ($maxWidth - $minWidth);
+  $yAxisIntersection: -$minWidth * $slope + $mobSize;
+  
+  $preferredValue: calc(#{rem($yAxisIntersection)} + #{$slope * 100}vw);
+  $minSize: rem($mobSize);
+  $maxSize: rem($pcSize);
+
+  // Використовуємо clamp для обмеження розмірів без медіа-запитів
+  #{$property}: clamp(#{$minSize}, #{$preferredValue}, #{$maxSize});
+}
+
+// @mixin adaptiv-prop($property, $pcSize, $mobSize) {
+    // Різниця у розмірах (наскільки властивість має змінитися)
+//     $addSize: $pcSize - $mobSize;
+    // Різниця у ширині екрану (діапазон, на якому відбувається зміна)
+//     $minWidthDiff: $maxWidth - $minWidth; 
+
+    // 1. Створення змінної "vwValue" для розрахунку:
+     // Це відповідає за "швидкість" зміни властивості на 1vw
+//     $vwValue: $addSize / $minWidthDiff * 100;
+    
+    // 2. Створення змінної "baseSize" (фіксована частина):
+    // Це розмір, від якого починається відлік + "base" vw-offset
+//     $baseSize: $mobSize - $vwValue * $minWidth / 100;
+
+    // Встановлюємо значення властивості
+//     #{$property}: calc(#{$baseSize}px + #{$vwValue}vw);
+
+    // Додатково: Обмежуємо мінімальний розмір, щоб він не був меншим за $mobSize
+//     @media (max-width: #{$minWidth}px) {
+//         #{$property}: #{$mobSize}px;
+//     }
+
+     // Додатково: Обмежуємо максимальний розмір, щоб він не був більшим за $pcSize
+//     @media (min-width: #{$maxWidth}px) {
+//         #{$property}: #{$pcSize}px;
+//     }
+// }
+
+html{
+	scroll-behavior: smooth;
+}
+
+@mixin adaptiv-font($pcSize , $mobSize){
+$addSize : $pcSize - $mobSize;
+$addMobSize: $addSize + $addSize * 0.7;
+@media(max-width : 767px){
+font-size: calc(#{$mobSize + px} + #{$addMobSize} * ((100vw - 320px) / #{$maxWidth}));
+}
+@media(min-width : 767px){
+font-size: calc(#{$mobSize + px} + #{$addSize} * (100vw  / #{$maxWidth}));
+}
+}
