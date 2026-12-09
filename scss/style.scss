@@ -4,7 +4,11 @@ $minWidth : 320;
 @function rem($px) {
   @return ($px / 16) * 1rem;
 }
-
+// to rem
+@function toRem($num1, $num2: 16) {
+	$rez: math.div($num1, $num2) + rem;
+	@return $rez;
+}
 // 2. Оновлений міксин
 @mixin adaptiv-prop($property, $pcSize, $mobSize) {
   // Розрахунок "гнучкого" значення (крива росту між точками)
@@ -62,3 +66,8 @@ font-size: calc(#{$mobSize + px} + #{$addMobSize} * ((100vw - 320px) / #{$maxWid
 font-size: calc(#{$mobSize + px} + #{$addSize} * (100vw  / #{$maxWidth}));
 }
 }
+@import "__fonts.scss";
+
+//colors
+$mainGreenColor : #25523b;
+$greyTextColor : #939393;
