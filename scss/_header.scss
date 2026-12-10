@@ -1,0 +1,91 @@
+.header {
+position: sticky;
+ top: 0;
+ margin-top: toRem(30);
+		&__container {
+            max-width: toRem(1310);
+            padding-inline:toRem(15) ;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(53, 136, 86, 0.2);
+            padding-block: toRem(11);
+            padding-inline: toRem(26);
+		}
+
+		&__logo {
+            margin-right: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            flex-shrink: 0;
+            max-width: toRem(133);
+            max-height: toRem(49);
+
+
+            img,
+  svg {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; 
+  }
+
+		}
+
+		&__img-logo {
+            display: inline-flex;
+             align-items: center;
+		}
+
+		&__text-logo {
+            display: inline-flex;
+             align-items: center;
+		}
+
+		&__menu {
+		}
+
+		&__buttons {
+             @include adaptiv-prop(margin-left,60,20);
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             gap: toRem(10);
+             flex-wrap: wrap;
+		}
+
+		&__button {
+		}
+}
+.menu {
+
+		&__items {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            @include adaptiv-prop(gap,22,12);
+            flex-wrap: wrap;
+            
+		}
+
+		&__item {
+		}
+
+		&__link {
+		}
+}
+.submenu {
+
+		&__item {
+		}
+
+		&__link {
+		}
+}
+.button-green {
+}
