@@ -1,9 +1,9 @@
 .button-green{
-    min-height: toRem(35);
-    min-width: toRem(100);
+    @include adaptiv-prop(min-height,35, 30);
+    @include adaptiv-prop(min-width,100, 75);
     background-color: $mainGreenColor;
     font-weight: 400;
-font-size: toRem(16);
+@include adaptiv-font(16,12);
 text-align: center;
 color: #fff;
 display: inline-flex;
