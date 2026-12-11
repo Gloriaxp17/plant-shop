@@ -6,7 +6,7 @@ const submenuTrigger = submenuParent?.querySelector('.menu__link');
 if (submenuTrigger) {
     submenuTrigger.addEventListener('click', (e) => {
         // На тачскрінах або в мобільному меню блокуємо перехід за посиланням при першому кліку
-        if (!window.matchMedia('(hover: hover)').matches || window.innerWidth < 767.98) {
+        if (!window.matchMedia('(hover: hover)').matches || window.innerWidth < 863.98) {
             e.preventDefault();
             submenuParent.classList.toggle('is-open');
         }

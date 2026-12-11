@@ -149,6 +149,7 @@ html {
   min-width: 0px;
 }
 .menu__link {
+  font-weight: 500;
   -webkit-transition: all 0.3s;
   transition: all 0.3s;
 }
@@ -168,7 +169,7 @@ html {
   opacity: 0;
   min-width: 200px;
   padding-top: 12px;
-  background-color: rgba(53, 136, 86, 0.2);
+  background-color: #25523b;
   -webkit-transform: translateY(10px);
       -ms-transform: translateY(10px);
           transform: translateY(10px);
@@ -181,6 +182,11 @@ html {
 .submenu__item {
   margin-bottom: 10px;
 }
+.submenu__link {
+  margin-left: 5px;
+  color: #fff;
+}
+
 .header__burger {
   position: relative;
   z-index: 52;
@@ -268,12 +274,13 @@ html {
             transform: rotate(-180deg);
   }
 }
-@media (max-width: 767.98px) {
+@media (max-width: 863.98px) {
   .header__buttons {
     -ms-flex-wrap: wrap;
         flex-wrap: wrap;
   }
   .menu__items {
+    overflow-y: auto;
     -webkit-transform: translateX(0);
         -ms-transform: translateX(0);
             transform: translateX(0);
@@ -285,7 +292,7 @@ html {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
+    min-width: 100%;
     height: 100dvh;
     z-index: 51;
     display: -webkit-box;
@@ -298,9 +305,11 @@ html {
     -webkit-box-align: center;
         -ms-flex-align: center;
             align-items: center;
-    -webkit-box-pack: center;
-        -ms-flex-pack: center;
-            justify-content: center;
+    -webkit-box-pack: start;
+        -ms-flex-pack: start;
+            justify-content: flex-start;
+    -ms-flex-wrap: nowrap;
+        flex-wrap: nowrap;
     gap: 30px;
     padding: 4.375rem 1.25rem 1.875rem;
     background-color: #25523b;
@@ -310,6 +319,12 @@ html {
         -ms-transform: translateX(-100%);
             transform: translateX(-100%);
     pointer-events: auto;
+  }
+  .menu__item:first-child {
+    margin-top: auto;
+  }
+  .menu__item:last-child {
+    margin-bottom: auto;
   }
   .menu__link, .submenu__link {
     color: #fff;
@@ -322,13 +337,11 @@ html {
   }
   .submenu {
     min-width: 0;
-    padding-top: 20px;
     gap: 20px;
     background-color: transparent;
     -webkit-transform: none;
         -ms-transform: none;
             transform: none;
-    display: none;
     position: static;
     display: grid;
     grid-template-rows: 0fr;
@@ -344,6 +357,9 @@ html {
   }
   .is-open .submenu {
     grid-template-rows: 1fr;
+  }
+  .submenu .submenu__link {
+    padding-top: 0.9375rem;
   }
   .header__burger {
     display: -webkit-box;
