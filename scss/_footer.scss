@@ -1,0 +1,220 @@
+.footer{
+    width: 100%;
+    height: 100%;
+    background-color: $mainGreenColor;
+    &__container{
+        max-width: toRem(1350);
+        padding-inline: toRem(15);
+        margin:0 auto;
+        @include adaptiv-prop(padding-bottom,60,25);
+        @include adaptiv-prop(padding-top,66,27);
+       display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, toRem(180)), 1fr));
+//display: flex;
+//flex-wrap: wrap;
+ // gap:  toRem(30);
+  @include adaptiv-prop(column-gap,60,20);
+  @include adaptiv-prop(row-gap,30,20);
+
+
+    }
+}
+.spoiler-footer__inner{
+    //max-width: toRem(317);
+    //display: flex;
+    //flex-basis: 25%;
+    //@include adaptiv-prop(padding-right, 60, 15);
+}
+.footer {
+
+		&__block {
+             //display: flex;
+    //flex-basis: 25%;
+    //@include adaptiv-prop(padding-right, 60, 15);
+           //max-width: toRem(317);
+            display: flex;
+            flex-direction: column;
+            gap: toRem(20);
+		}
+
+		&__logo-block {
+            display: flex;
+            align-items: center;
+            
+            gap: 5px;
+		}
+
+		&__logo-svg-block {
+		}
+
+		&__logo-text-block {
+		}
+
+		&__text-block {
+            font-weight: 500;
+@include adaptiv-font(15,13);
+line-height: 1.67;
+color: #fff;
+		}
+
+		&__social {
+		}
+}
+.social-footer {
+display: flex;
+align-items: center;
+
+gap: 10px;
+flex-wrap: wrap;
+		&__item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: toRem(35);
+            height: toRem(35);
+            border-radius: 2px;
+background-color: rgba(255, 255, 255, 0.5);
+flex-shrink: 0;
+padding: toRem(8);
+transition: background-color 0.3s;
+		}
+
+		&__link svg{
+           display: block;
+  width: 100%;
+  height: 100%;
+		}
+        &__link{
+            transition: scale 0.3s;
+        }
+}
+@media (any-hover: hover) {
+    .social-footer__item:hover .social-footer__link{
+scale: 1.1;
+    }
+    .social-footer__item:hover{
+        background-color: rgba(126, 121, 121, 0.463);
+    }
+    
+}
+ .social-footer__item:active .social-footer__link{
+scale: 1.1;
+    }
+    .social-footer__item:active{
+        background-color: rgba(126, 121, 121, 0.463);
+    }
+    //---------------------------------------quick lincks-------------------------------
+ 
+.quick {
+   
+display: grid;
+@include adaptiv-prop(gap, 18, 5);
+font-weight: 500;
+@include adaptiv-font(15,13);
+line-height: 1.2;
+color: #fff;
+		&__item {
+		}
+
+		&__link {
+            transition: text-decoration 0.3s;
+            display: flex;
+            align-items: center;
+            gap: toRem(9);
+            &::before{
+                content: "";
+                border-radius: 100%;
+background-color: #fff;
+width: toRem(7);
+height: toRem(7);
+            }
+		}
+}
+@media (any-hover: hover){
+    .quick__link:hover{
+        text-decoration: underline;
+    }
+}
+//------------------------------form-footer------------------------
+
+.news-letter {
+   
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   
+    gap: toRem(15);
+
+		&__label {
+		}
+
+		&__input {
+            width: 100%;
+            padding: toRem(10);
+            border-radius: 5px;
+            background-color: #fff;
+            &::placeholder{
+                font-weight: 400;
+@include adaptiv-font(15,13);
+line-height: 1.2;
+color: #a7a7a7;
+            }
+		}
+
+		&__button {
+@include adaptiv-font(15,13);
+text-align: center;
+color: $mainGreenColor;
+background-color:  #c7db85;
+border-radius: 5px;
+padding-block: toRem(13);
+padding-inline: toRem(31);
+transition: background-color 0.3s;
+		}
+
+		&__text {
+            font-weight: 400;
+@include adaptiv-font(15,13);
+line-height: 1.2;
+color: #b1b1b1;
+		}
+}
+@media (any-hover: hover){
+    .news-letter__button:hover{
+       background-color: #818a61;
+    }
+}
+
+//---------------------------------------contacts-----------------------------------
+.spoiler-footer {
+
+		&__inner {
+		}
+}
+.contacts {
+    font-weight: 500;
+@include adaptiv-font(15,13);
+line-height: 1.3;
+color: #fff;
+    display: flex;
+    flex-direction: column;
+    @include adaptiv-prop(gap,24, 14);
+
+		&__item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            svg{
+                width: toRem(17);
+            }
+		}
+&__link{
+    transition: text-decoration 0.3s;
+}
+		
+}
+@media (any-hover: hover){
+    .contacts__link:hover{
+        text-decoration: underline;
+    }
+}

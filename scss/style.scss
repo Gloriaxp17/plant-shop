@@ -50,8 +50,17 @@ html {
 @import "_fonts.scss";
 @import "_common.scss";
 @import "_header.scss";
+@import "_footer.scss";
 
 body {
   font-family: "Montserrat", sans-serif;
   color: $mainGreenColor;
+}
+.wrapper{
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.page{
+  flex-grow: 1;
 }

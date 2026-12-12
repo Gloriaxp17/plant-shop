@@ -120,6 +120,7 @@ min-width: 200px;
 		}
 }
 .header__burger{
+      cursor: pointer;
       position: relative;
       z-index: 52;
      display: none;
@@ -201,7 +202,7 @@ transition: transform 0.3s ease, opacity 0.3s ease;
      }
       .menu__items{
             overflow-y: auto;
-            transform: translateX(0);
+            transform: translateX(-100%);
   transition: transform 0.35s ease;
   pointer-events: none;   
 position: fixed;
@@ -218,13 +219,13 @@ position: fixed;
   gap: 30px;
   padding: toRem(70) toRem(20) toRem(30);
   background-color: $mainGreenColor;
+  padding-block: toRem(60);
              &.is-open{
-                transform: translateX(-100%);
+                transform: translateX(0);
     pointer-events: auto;
             }
       }
-      .menu__item:first-child { margin-top: auto; }
-.menu__item:last-child  { margin-bottom: auto; }
+    
       .menu__link, .submenu__link{
             color: #fff;
       }
