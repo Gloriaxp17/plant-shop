@@ -146,6 +146,17 @@ html {
   margin-top: 1.875rem;
 }
 .header__container {
+  -webkit-transition: background-color 0.3s ease, backdrop-filter 0.3s ease, -webkit-box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, -webkit-box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease, -webkit-box-shadow 0.3s ease;
+}
+.header__container.is-scrolled {
+  background-color: #d6e5da;
+  -webkit-box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.06);
+          box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.06);
+}
+.header__container {
   position: relative;
   max-width: 81.875rem;
   padding-inline: 0.9375rem;
@@ -462,6 +473,223 @@ html {
   }
   .header__logo {
     margin-right: 0;
+  }
+}
+.swiper-hero {
+  height: auto;
+  overflow: hidden;
+}
+
+.hero {
+  padding-top: 6.25rem;
+  margin-top: -6.25rem;
+  min-height: calc(100svh + 100px);
+  position: relative;
+  overflow: clip;
+}
+.hero__decor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero__decor img {
+  height: auto;
+  max-width: 100%;
+  display: block;
+}
+.hero__decor--left-1 {
+  top: -2.5rem;
+  left: 0;
+  width: clamp(3.75rem, 22vw, 5rem);
+}
+.hero__decor--left-2 {
+  left: 0;
+  bottom: 0;
+  width: clamp(6.25rem, 18vw, 14.5625rem);
+}
+.hero__decor--right {
+  top: 0;
+  right: 0;
+  width: clamp(3.75rem, 8vw, 4.1875rem);
+}
+.hero__container {
+  position: relative;
+  z-index: 1;
+  max-width: 74.75rem;
+  margin: 0 auto;
+  padding-inline: 0.9375rem;
+  margin-right: clamp(0rem, calc(-1.7857142857rem + 8.9285714286vw), 6.25rem);
+  padding-top: clamp(1.5625rem, calc(0.7767857143rem + 3.9285714286vw), 4.3125rem);
+}
+
+.swiper-slide-hero {
+  gap: clamp(0.9375rem, calc(-0.3482142857rem + 6.4285714286vw), 5.4375rem);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.swiper-slide-hero__main {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: clamp(0.9375rem, calc(0.7589285714rem + 0.8928571429vw), 1.5625rem);
+  -ms-flex-preferred-size: 70%;
+      flex-basis: 70%;
+}
+.swiper-slide-hero__title {
+  font-weight: 700;
+}
+@media (max-width: 767px) {
+  .swiper-slide-hero__title {
+    font-size: calc(20px + 17 * (100vw - 320px) / 1440);
+  }
+}
+@media (min-width: 767px) {
+  .swiper-slide-hero__title {
+    font-size: calc(20px + 10 * 100vw / 1440);
+  }
+}
+.swiper-slide-hero__title {
+  font-size: 30px;
+}
+.swiper-slide-hero__subtitle {
+  font-weight: 700;
+}
+@media (max-width: 767px) {
+  .swiper-slide-hero__subtitle {
+    font-size: calc(30px + 51 * (100vw - 320px) / 1440);
+  }
+}
+@media (min-width: 767px) {
+  .swiper-slide-hero__subtitle {
+    font-size: calc(30px + 30 * 100vw / 1440);
+  }
+}
+.swiper-slide-hero__text {
+  font-weight: 400;
+}
+@media (max-width: 767px) {
+  .swiper-slide-hero__text {
+    font-size: calc(15px + 5.1 * (100vw - 320px) / 1440);
+  }
+}
+@media (min-width: 767px) {
+  .swiper-slide-hero__text {
+    font-size: calc(15px + 3 * 100vw / 1440);
+  }
+}
+.swiper-slide-hero__text {
+  line-height: 1.39;
+  color: #000;
+}
+.swiper-slide-hero__shop {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: clamp(0.9375rem, calc(0.7589285714rem + 0.8928571429vw), 1.5625rem);
+}
+.swiper-slide-hero__price {
+  font-weight: 400;
+}
+@media (max-width: 767px) {
+  .swiper-slide-hero__price {
+    font-size: calc(15px + 5.1 * (100vw - 320px) / 1440);
+  }
+}
+@media (min-width: 767px) {
+  .swiper-slide-hero__price {
+    font-size: calc(15px + 3 * 100vw / 1440);
+  }
+}
+.swiper-slide-hero__price {
+  line-height: 1.39;
+  color: #000;
+}
+@media (max-width: 767px) {
+  .swiper-slide-hero__price span {
+    font-size: calc(18px + 6.8 * (100vw - 320px) / 1440);
+  }
+}
+@media (min-width: 767px) {
+  .swiper-slide-hero__price span {
+    font-size: calc(18px + 4 * 100vw / 1440);
+  }
+}
+.swiper-slide-hero__price span {
+  color: #25523b;
+}
+.swiper-slide-hero__image {
+  aspect-ratio: 450/563;
+  max-width: 28.125rem;
+  margin-bottom: clamp(1.5625rem, calc(0.5803571429rem + 4.9107142857vw), 5rem);
+}
+.swiper-slide-hero__image img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.swiper-pagination-hero {
+  position: relative;
+  z-index: 2;
+  color: #2f5d3a;
+  width: auto;
+  -webkit-transform: translateX(30%);
+      -ms-transform: translateX(30%);
+          transform: translateX(30%);
+}
+.swiper-pagination-hero span:first-child:before {
+  content: "";
+  border: 1px solid #25523b;
+  width: 108px;
+  margin-bottom: 8px;
+  margin-right: 20px;
+}
+
+.swiper-pagination-current {
+  font-weight: 600;
+  font-size: 25px;
+}
+
+.swiper-pagination-total {
+  font-weight: 400;
+  font-size: 15px;
+}
+
+.swiper-hero .swiper-wrapper {
+  -webkit-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+          transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767.98px) {
+  .swiper-slide-hero {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+  .swiper-pagination-hero {
+    -webkit-transform: translateX(0);
+        -ms-transform: translateX(0);
+            transform: translateX(0);
+  }
+  .swiper-pagination-hero span:first-child:before {
+    content: "";
+    border: 1px solid #25523b;
+    width: 58px;
+    margin-bottom: 8px;
+    margin-right: 20px;
   }
 }
 .footer {
@@ -802,6 +1030,10 @@ html {
   }
 }
 body {
+  background-color: #ffffff;
+  background-image: url("../images/background.png");
+  background-repeat: repeat;
+  background-position: top center;
   font-family: "Montserrat", sans-serif;
   color: #25523b;
 }

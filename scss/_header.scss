@@ -3,7 +3,21 @@
 position: sticky;
  top: 0;
  margin-top: toRem(30);
+
+ 
 		&__container {
+
+
+//backdrop-filter: blur(600px);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+
+  &.is-scrolled {
+    // При скролі — щільний фон, щоб текст знизу не просвічував
+    background-color: #d6e5da; // або чистий білий / колір плашки хедера
+    //backdrop-filter: none;
+    box-shadow: 0 toRem(4) toRem(20) rgba(0, 0, 0, 0.06);
+  }
+
                   position: relative;
             max-width: toRem(1310);
             padding-inline:toRem(15) ;

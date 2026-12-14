@@ -50,12 +50,23 @@ html {
 @import "_fonts.scss";
 @import "_common.scss";
 @import "_header.scss";
+@import "_hero.scss";
+@import "_deal.scss";
 @import "_footer.scss";
 
+
 body {
-  font-family: "Montserrat", sans-serif;
+  background-color: #ffffff; // базовий колір фону, якщо патерн напівпрозорий
+  background-image: url("../images/background.png");
+  background-repeat: repeat; // повторює дрібний патерн по всій сторінці
+  background-position: top center;
+   font-family: "Montserrat", sans-serif;
   color: $mainGreenColor;
+  // Якщо це один великий фон на всю сторінку, а не дрібний плитковий візерунок:
+  // background-repeat: no-repeat;
+  // background-size: cover;
 }
+
 .wrapper{
   display: flex;
   flex-direction: column;

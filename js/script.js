@@ -1,4 +1,15 @@
 "use strict";
+//---------------------------blur-header-background-------------------------------
+const header = document.querySelector('.header__container');
+
+if (header) {
+    const toggleHeaderScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+    };
+
+    toggleHeaderScroll(); // перевіряємо одразу при завантаженні сторінки
+    window.addEventListener('scroll', toggleHeaderScroll, { passive: true });
+}
 //-------------------------submenu-arrow-show--------------------------------------
 const submenuParent = document.querySelector('.menu__item--has-submenu');
 const submenuTrigger = submenuParent?.querySelector('.menu__link');
@@ -34,27 +45,53 @@ const footer = document.querySelector('footer'); // спільний батьк�
 const mq = window.matchMedia('(max-width: 425.98px)'); // те саме значення, що в CSS
 
 // 1. Делегування: один слухач на всіх
-footer.addEventListener('click', (e) => {
-    const btn = e.target.closest('.spoiler-footer__title');
-    if (!btn || !mq.matches) return;          // клік не по кнопці або це десктоп
+if (footer) {
+    footer.addEventListener('click', (e) => {
+        const btn = e.target.closest('.spoiler-footer__title');
+        if (!btn || !mq.matches) return;          // клік не по кнопці або це десктоп
 
-    const box = btn.closest('.spoiler-footer');
-    const isOpen = box.classList.toggle('is-open');
-    btn.setAttribute('aria-expanded', isOpen); // true / false
-});
+        const box = btn.closest('.spoiler-footer');
+        const isOpen = box.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen); // true / false
+    });
+}
+
 
 // 2. Початковий стан і реакція на зміну ширини
 function syncState() {
     document.querySelectorAll('.spoiler-footer').forEach((box) => {
         const btn = box.querySelector('.spoiler-footer__title');
         box.classList.remove('is-open');
-        if (mq.matches) {
-            btn.setAttribute('aria-expanded', 'false');
-        } else {
-            btn.removeAttribute('aria-expanded');  // на десктопі вміст завжди видимий
+        if (btn) {
+            if (mq.matches) {
+                btn.setAttribute('aria-expanded', 'false');
+            } else {
+                btn.removeAttribute('aria-expanded');
+            }
         }
     });
 }
 
 syncState();
 mq.addEventListener('change', syncState);
+
+
+
+
+//-----------------------------------swiper-hero----------------------------
+const heroSliderEl = document.querySelector('.swiper-hero');
+
+if (typeof Swiper !== 'undefined' && heroSliderEl) {
+    const swiperHero = new Swiper(heroSliderEl, {
+        direction: 'horizontal',
+        loop: true,
+        speed: 800,
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+            type: 'fraction',
+            formatFractionCurrent: (number) => String(number).padStart(2, '0'),
+            formatFractionTotal: (number) => String(number).padStart(2, '0'),
+        },
+    });
+}
