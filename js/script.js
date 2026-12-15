@@ -121,3 +121,54 @@ if (typeof Swiper !== 'undefined' && dealSliderEl) {
         },
     });
 }
+//------------------------------------tabs------------------------------------
+document.addEventListener("DOMContentLoaded", () => {
+    const tabContainers = document.querySelectorAll(".tabs");
+
+    // Якщо на сторінці немає жодного блоку табів — нічого не робимо і виходимо
+    if (!tabContainers.length) return;
+
+    tabContainers.forEach((container) => {
+        const tablist = container.querySelector('[role="tablist"]');
+        const tabs = Array.from(container.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(container.querySelectorAll('[role="tabpanel"]'));
+
+        // Захист: якщо структура неповноцінна, пропускаємо цей блок без помилок
+        if (!tablist || !tabs.length || !panels.length) return;
+
+        const activateTab = (targetTab) => {
+            // 1. Скидаємо активний стан у всіх кнопок і ховаємо всі панелі
+            tabs.forEach((tab) => {
+                tab.setAttribute("aria-selected", "false");
+            });
+
+            panels.forEach((panel) => {
+                panel.hidden = true;
+            });
+
+            // 2. Вмикаємо обрану кнопку
+            targetTab.setAttribute("aria-selected", "true");
+
+            // 3. Знаходимо пов'язану панель через aria-controls -> id і показуємо її
+            const panelId = targetTab.getAttribute("aria-controls");
+            if (!panelId) return;
+
+            const targetPanel = panels.find((panel) => panel.id === panelId);
+            if (targetPanel) {
+                targetPanel.hidden = false;
+            }
+        };
+
+        // Делегування кліку: один слухач на tablist відловлює кліки по всіх кнопках усередині
+        tablist.addEventListener("click", (event) => {
+            // Якщо клікнули на <span> всередині кнопки (наприклад, "21") — closest знайде сам [role="tab"]
+            // Якщо клікнули просто в gap між кнопками — clickedTab буде null
+            const clickedTab = event.target.closest('[role="tab"]');
+
+            // Переконуємося, що кнопка належить саме цьому tablist
+            if (!clickedTab || !tablist.contains(clickedTab)) return;
+
+            activateTab(clickedTab);
+        });
+    });
+});

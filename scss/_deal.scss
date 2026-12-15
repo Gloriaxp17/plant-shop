@@ -1,13 +1,7 @@
 
 .deal {
 @include adaptiv-prop(padding-block, 70, 25);
-		&__title {
-            font-weight: 700;
-@include adaptiv-font(28, 18);
-@include adaptiv-prop(margin-bottom, 40, 20);
-text-align: center;
-
-		}
+		
         
 
 &__box{

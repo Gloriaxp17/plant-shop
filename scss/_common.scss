@@ -21,6 +21,30 @@ color: $mainGreenColor;
     transform: translateY(2px);
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
 }
+//--------------------------------button-white-------------
+.button-white{
+    @include adaptiv-prop(min-height,35, 30);
+    @include adaptiv-prop(min-width,100, 75);
+    background-color: #fff;
+    font-weight: 400;
+@include adaptiv-font(16,12);
+text-align: center;
+color: $mainGreenColor;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+transition: all 0.3s;
+}
+@media (any-hover: hover) {
+    .button-white:hover{
+background-color: $greyTextColor;
+
+    }
+}
+.button-white:active{
+    transform: translateY(2px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
 //-----------------------------footer-spoiler--------------------------
 .spoiler-footer {
 background-color: $mainGreenColor;
@@ -95,4 +119,65 @@ left: 0;
   .spoiler-footer.is-open .spoiler-footer__inner {
     visibility: visible;
   }
+}
+//---------------------------title-section
+.title-section {
+            font-weight: 700;
+@include adaptiv-font(28, 18);
+@include adaptiv-prop(margin-bottom, 40, 20);
+text-align: center;
+
+		}
+        //--------------------------categorie-card-------------------------
+        .categorie-card {
+}
+.card {
+    flex: 1 1 auto;
+    min-width: 0;
+display: flex;
+flex-direction: column;
+@include adaptiv-prop(gap,32,12);
+		&__image-box {
+            aspect-ratio:297 / 239;
+            overflow: hidden;
+            box-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.15);
+          img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: scale 0.3s;
+          }
+		}
+
+		&__info {
+            display: flex;
+flex-direction: column;
+@include adaptiv-prop(gap,17,12);
+            font-weight: 600;
+@include adaptiv-font(18, 14);
+		}
+
+		&__description {
+		}
+
+		&__reiting {
+            display: flex;
+            gap: 5px;
+		}
+
+		&__price {
+            @include adaptiv-font(22, 18);
+            span{
+                display: flex;
+                gap: toRem(9);
+text-decoration: line-through;
+@include adaptiv-font(16, 14);
+color: $greyTextColor;
+            }
+		}
+}
+@media (any-hover: hover) {
+.card:hover .card__image-box img{
+scale: 1.1;
+}
 }
