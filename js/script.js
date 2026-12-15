@@ -95,3 +95,29 @@ if (typeof Swiper !== 'undefined' && heroSliderEl) {
         },
     });
 }
+//-----------------------------------swiper-deal----------------------------
+const dealSliderEl = document.querySelector('.deal__swiper');
+
+if (typeof Swiper !== 'undefined' && dealSliderEl) {
+    const swiperDeal = new Swiper(dealSliderEl, {
+        direction: 'horizontal',
+        slidesPerView: 1.25,
+        spaceBetween: 16,
+        loop: true,
+        speed: 800,
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        breakpoints: {
+            576: {
+                slidesPerView: 1.8,
+                spaceBetween: 20,
+            },
+            992: {
+                slidesPerView: 2.8,
+                spaceBetween: 24,
+            },
+        },
+    });
+}
