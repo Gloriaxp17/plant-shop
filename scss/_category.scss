@@ -119,4 +119,59 @@ color: #fff;
 
 		
 }
+//--------------------------------------------collection---------------------------
+
+.collection {
+
+		&__container {
+                max-width: toRem(1310);
+            padding-inline: toRem(15);
+            margin:0 auto;
+            @include adaptiv-prop(margin-bottom,70,25);
+		}
+
+		&__title {
+		}
+
+		&__cards {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            @include adaptiv-prop(gap,30,15);
+            //flex-wrap: wrap;
+		}
+
+		&__item {
+            margin:0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: toRem(20);
+            aspect-ratio: 625 /424;
+              //min-height: toRem(424);
+   width: 100%;
+
+  &--1{
+  background: url("../images/collection-1.webp") center / cover no-repeat;
+  }
+  &--2{
+  background: url("../images/collection-2.webp") center / cover no-repeat;
+  }
+		}
+
+		&__name {
+            font-weight: 700;
+@include adaptiv-font(36,25);
+line-height: 1.4;
+color: #fff;
+		}
+}
+@media (max-width: 870px) {
+    .collection__cards{
+        flex-wrap: wrap;
+    }
+}
+
+
 

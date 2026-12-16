@@ -132,6 +132,7 @@ text-align: center;
         .categorie-card {
 }
 .card {
+    max-width: toRem(400);
     flex: 1 1 auto;
     min-width: 0;
 display: flex;

@@ -37,6 +37,9 @@ img{
   }
 
   &__container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: relative;
     z-index: 1; // щоб текст і кнопки були поверх декору
     max-width: toRem(1196);

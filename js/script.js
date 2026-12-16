@@ -172,3 +172,44 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
+//-----------------------------------swiper-information----------------------------
+const infoSliderEl = document.querySelector('.information__swiper');
+
+if (typeof Swiper !== 'undefined' && infoSliderEl) {
+    const swiperInfo = new Swiper(infoSliderEl, {
+        direction: 'horizontal',
+        loop: true,
+        speed: 800,
+        pagination: {
+            el: '.information__swiper-pagination',
+            clickable: true,
+
+        },
+    });
+}
+//-----------------------------------swiper-customers----------------------------
+const customersSliderEl = document.querySelector('.customers__swiper');
+
+if (typeof Swiper !== 'undefined' && customersSliderEl) {
+    const swiperCustomers = new Swiper(customersSliderEl, {
+        direction: 'horizontal',
+        slidesPerView: 1.25,
+        spaceBetween: 16,
+        loop: true,
+        speed: 800,
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        breakpoints: {
+            576: {
+                slidesPerView: 1.8,
+                spaceBetween: 20,
+            },
+            992: {
+                slidesPerView: 3,
+                spaceBetween: 24,
+            },
+        },
+    });
+}
