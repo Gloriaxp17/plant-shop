@@ -167,10 +167,12 @@ flex-direction: column;
 		}
 
 		&__price {
+            align-items: center;
+            display: flex;
+                gap: toRem(9);
             @include adaptiv-font(22, 18);
             span{
-                display: flex;
-                gap: toRem(9);
+                
 text-decoration: line-through;
 @include adaptiv-font(16, 14);
 color: $greyTextColor;

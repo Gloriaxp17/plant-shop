@@ -258,6 +258,15 @@ html {
   display: flex;
   gap: 5px;
 }
+.card__price {
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 0.5625rem;
+}
 @media (max-width: 767px) {
   .card__price {
     font-size: calc(18px + 6.8 * (100vw - 320px) / 1440);
@@ -269,10 +278,6 @@ html {
   }
 }
 .card__price span {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  gap: 0.5625rem;
   text-decoration: line-through;
 }
 @media (max-width: 767px) {
@@ -687,6 +692,7 @@ html {
 }
 
 .swiper-slide-hero {
+  padding-inline: 0.9375rem;
   gap: clamp(0.9375rem, calc(-0.3482142857rem + 6.4285714286vw), 5.4375rem);
   display: -webkit-box;
   display: -ms-flexbox;
@@ -1604,6 +1610,9 @@ html {
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 5px;
 }
 
 .form__forgot-p {
@@ -1615,6 +1624,10 @@ html {
 .auth__sub-title {
   font-weight: 500;
   margin-bottom: 15px;
+  line-height: 1.7;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
 
 .auth {

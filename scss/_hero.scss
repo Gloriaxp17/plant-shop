@@ -51,6 +51,7 @@ img{
 }
 
 .swiper-slide-hero {
+  padding-inline: toRem(15);
    @include adaptiv-prop(gap, 87,15);
 display: flex;
 align-items: center;
